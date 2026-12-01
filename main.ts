@@ -254,9 +254,19 @@ function buildReport(): Report {
       poolIdCounts.set(id, (poolIdCounts.get(id) ?? 0) + 1);
     }
   }
+  const quotePostCounts = new Map<string, number>();
+  for (const row of quotes) {
+    if (row.post.id !== null) {
+      const id = normaliseId(row.post.id);
+      quotePostCounts.set(id, (quotePostCounts.get(id) ?? 0) + 1);
+    }
+  }
   for (const row of quotes) {
     if (row.post.id !== null && !postIds.has(normaliseId(row.post.id))) {
       row.problems.push("quote post is not one of the posts in POSTS.json");
+    }
+    if (row.post.id !== null && (quotePostCounts.get(normaliseId(row.post.id)) ?? 0) > 1) {
+      row.problems.push(`post ${row.post.id} is quoted more than once`);
     }
     if (row.answers.handle !== null && row.answers.handle.toLowerCase() !== "makefunai") {
       row.problems.push("quote answers a post that is not by @makefunai");
@@ -268,6 +278,17 @@ function buildReport(): Report {
       if ((poolIdCounts.get(normaliseId(row.answers.id)) ?? 0) > 1) {
         row.problems.push(`pool post ${row.answers.id} is answered more than once`);
       }
+    }
+  }
+
+  const quotePostIds = new Set(
+    quotes
+      .map((row) => (row.post.id === null ? null : normaliseId(row.post.id)))
+      .filter((id): id is string => id !== null),
+  );
+  for (const post of posts) {
+    if (post.id !== null && !quotePostIds.has(normaliseId(post.id))) {
+      problems.push(`post ${post.id} has no quote row in QUOTES.json`);
     }
   }
 
