@@ -94,6 +94,8 @@ const CHECKED_OFFLINE: string[] = [
   "no post is by @makefunai",
   "no status id appears twice",
   "each quote row names a post from POSTS.json",
+  "no post is quoted more than once",
+  "every post has exactly one quote row",
   "each quote answers an @makefunai post at or above the floor post",
   "no pool post is answered twice",
 ];

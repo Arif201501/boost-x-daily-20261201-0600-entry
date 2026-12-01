@@ -23,7 +23,8 @@ views only break an exact tie.
   @makefunai, and no id twice. It also checks every `QUOTES.json` row: the
   quoted post is one of the posts in `POSTS.json`, and the pool post it
   answers is by @makefunai, at or above the floor post, and answered only
-  once. It writes a deterministic `report.json` + `report.txt` to the
+  once. It also requires every post to be quoted exactly once: no post
+  quoted twice, and none left without a quote row. It writes a deterministic `report.json` + `report.txt` to the
   output directory and exits 0. It uses no network, no wall clock, and
   reads no file outside this repo. Live checks (post is public, posted
   inside the window, own text carries make.fun or @makefunai plus a play
