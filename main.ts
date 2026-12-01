@@ -282,7 +282,7 @@ function buildReport(): Report {
   }
 
   for (const post of posts) problems.push(...post.problems);
-  for (const row of quotes) problems.push(...row.problems, ...row.answers.problems);
+  for (const row of quotes) problems.push(...row.problems, ...row.post.problems, ...row.answers.problems);
 
   const valid =
     problems.length === 0 &&
